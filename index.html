@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Spotlight — find what's on near you</title>
+    <meta name="description" content="Live events near you — concerts, sports, comedy, theater and more, aggregated from Ticketmaster and SeatGeek, on an interactive map." />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#0c0b10" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      // apply saved theme before paint to avoid a flash
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("spotlight-theme") || "light");
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+/* ============================================================
+   SPOTLIGHT (web) — minimal monochrome design system
+   Neutral surfaces, near-black ink, a single solid accent (black in
+   light / white in dark), tight corner radii. Every token resolves to
+   a CSS variable that flips with [data-theme].
+   ============================================================ */
+@theme {
+  --color-canvas: var(--c-canvas);
+  --color-bg: var(--c-surface);
+  --color-bg-2: var(--c-surface-2);
+  --color-bg-3: var(--c-surface-3);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-line: var(--c-line);
+  --color-line-soft: var(--c-line-soft);
+  --color-rausch: var(--c-accent);
+  --color-rausch-dark: var(--c-accent);
+  --color-accent2: var(--c-accent);
+
+  --font-ui: "Inter", -apple-system, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="light"] {
+  --c-canvas: #fafafa;
+  --c-surface: #ffffff;
+  --c-surface-2: #f4f4f5;
+  --c-surface-3: #e7e7ea;
+  --c-ink: #18181b;
+  --c-ink-2: #52525b;
+  --c-ink-3: #a1a1aa;
+  --c-line: #e4e4e7;
+  --c-line-soft: #f1f1f3;
+  --c-accent: #18181b;       /* primary = near-black */
+  --c-on-accent: #ffffff;    /* text/icons on the accent */
+  --c-glow: rgba(0, 0, 0, 0.06);
+  --c-pin-active: #18181b;
+  --c-pin-halo: rgba(24, 24, 27, 0.16);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --c-canvas: #09090b;
+  --c-surface: #161618;
+  --c-surface-2: #1f1f23;
+  --c-surface-3: #2a2a30;
+  --c-ink: #fafafa;
+  --c-ink-2: #d4d4d8;
+  --c-ink-3: #8b8b93;
+  --c-line: #2a2a30;
+  --c-line-soft: #1f1f23;
+  --c-accent: #fafafa;       /* primary = near-white in dark */
+  --c-on-accent: #18181b;
+  --c-glow: rgba(0, 0, 0, 0.5);
+  --c-pin-active: #fafafa;
+  --c-pin-halo: rgba(250, 250, 250, 0.22);
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--c-canvas);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---- accent helpers (solid, not gradient) ---- */
+.accent-grad {
+  background-image: none;
+  background-color: var(--c-accent);
+  color: var(--c-on-accent) !important;
+}
+.accent-grad svg { color: var(--c-on-accent); }
+.accent-text {
+  color: var(--c-ink);
+}
+.accent-ring {
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+.glow {
+  box-shadow: 0 8px 24px -14px var(--c-glow);
+}
+/* ticket-purchase buttons — keep them the accent too (minimal, monochrome) */
+.buy-primary {
+  background-color: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.buy-secondary {
+  border: 1px solid var(--c-line);
+  color: var(--c-ink);
+}
+.glass {
+  background: color-mix(in srgb, var(--c-surface) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--c-line);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.live-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* ---------------- Mapbox map + thumbnail pins --------------- */
+.mapboxgl-map {
+  background: var(--c-surface-3);
+  font-family: var(--font-ui);
+  width: 100%;
+  height: 100%;
+}
+.mapboxgl-ctrl-attrib {
+  font-size: 9px !important;
+  background: color-mix(in srgb, var(--c-surface) 60%, transparent) !important;
+}
+.mapboxgl-ctrl-attrib,
+.mapboxgl-ctrl-attrib a { color: var(--c-ink-3) !important; }
+.mapboxgl-ctrl-logo { opacity: 0.45; }
+.mapboxgl-marker { cursor: pointer; }
+
+/* rounded-square photo markers (not circles) */
+.photo-pin {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background-color: var(--c-surface-3);
+  background-size: cover;
+  background-position: center;
+  border: 2px solid var(--c-surface);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 3px 10px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transform-origin: center bottom;
+}
+.photo-pin:hover { transform: scale(1.1); }
+.photo-pin.active {
+  border-color: var(--c-pin-active);
+  transform: scale(1.22);
+  z-index: 1000;
+  box-shadow: 0 0 0 3px var(--c-pin-halo), 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.photo-pin--empty {
+  background-color: var(--c-surface-3);
+  background-image: none;
+}
+.photo-pin.live::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #ef4444;
+  border: 2px solid var(--c-surface);
+}
+.pin-count {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--c-pin-active);
+  color: var(--c-on-accent);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid var(--c-surface);
+}
+.pin-wrap {
+  background: transparent !important;
+  border: none !important;
+}
